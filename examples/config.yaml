@@ -1,0 +1,99 @@
+# rmenu - Full Example Configuration
+# This shows all available features and options
+
+# Global settings
+settings:
+  group: "rmenu"
+  submenu: false
+
+menus:
+  # ===== Copy Operations =====
+  - name: "Copy File Path"
+    target: file
+    macos: "echo -n '{{path}}' | pbcopy"
+    windows: "echo {{path}} | clip"
+
+  - name: "Copy File Name"
+    target: file
+    macos: "echo -n '{{name}}' | pbcopy"
+    windows: "echo {{name}} | clip"
+
+  - name: "Copy Folder Path"
+    target: folder
+    macos: "echo -n '{{path}}' | pbcopy"
+    windows: "echo {{path}} | clip"
+
+  # ===== Terminal Launchers =====
+  - name: "Open Terminal Here"
+    target: folder
+    macos: "open -a Terminal '{{path}}'"
+    windows: "wt -d \"{{path}}\""
+
+  - name: "Ghostty + Claude Code"
+    target: folder
+    macos:
+      actions:
+        - "/Applications/Ghostty.app/Contents/MacOS/ghostty -e bash -c 'cd \"{{path}}\" && claude'"
+    windows:
+      actions:
+        - "start ghostty -e cmd /k \"cd /d {{path}} && claude\""
+
+  - name: "iTerm Here"
+    target: folder
+    macos: "open -a iTerm '{{path}}'"
+
+  # ===== Editors =====
+  - name: "Open in VS Code"
+    target: both
+    macos: "code '{{path}}'"
+    windows: "code \"{{path}}\""
+
+  - name: "Open in Cursor"
+    target: both
+    macos: "cursor '{{path}}'"
+    windows: "cursor \"{{path}}\""
+
+  - name: "Open in Zed"
+    target: both
+    macos: "zed '{{path}}'"
+
+  # ===== File Type Specific =====
+  - name: "Run with Node"
+    target: file
+    filter: "*.js,*.ts,*.mjs"
+    action: "node '{{path}}'"
+
+  - name: "Preview Markdown"
+    target: file
+    filter: "*.md"
+    macos: "open -a 'Marked 2' '{{path}}'"
+    windows: "start {{path}}"
+
+  - name: "Run Python Script"
+    target: file
+    filter: "*.py"
+    action: "python3 '{{path}}'"
+
+  # ===== Git Submenus =====
+  - name: "Git Actions"
+    children:
+      - name: "Git Status"
+        target: folder
+        action: "cd '{{path}}' && git status"
+      - name: "Git Pull"
+        target: folder
+        action: "cd '{{path}}' && git pull"
+      - name: "Git Log"
+        target: folder
+        action: "cd '{{path}}' && git log --oneline -20"
+
+  # ===== Utilities =====
+  - name: "Show in Finder/Explorer"
+    target: file
+    macos: "open -R '{{path}}'"
+    windows: "explorer /select,\"{{path}}\""
+
+  - name: "Open Containing Folder"
+    target: file
+    macos: "open '{{dir}}'"
+    windows: "explorer \"{{dir}}\""
